@@ -1,0 +1,7 @@
+BTPad turns your Android phone into a Bluetooth trackpad and keyboard for your iPhone/iPad, Windows PC, Android TV, or another Android device. No host app, no Wi-Fi, no account — standard Bluetooth HID.
+
+Full-screen trackpad (tap, right-click, drag, hold-and-slide, edge scroll strips, momentum, pinch zoom, 3-finger gestures), full keyboard (US/UK/English-India, sticky modifiers, type-from-clipboard), media + presenter mode, Windows shortcuts, compatibility checker with honest verdict, Quick Settings tile, auto-reconnect, diagnostics.
+
+Tiny and private: ~100 KB, no INTERNET permission, no ads, no tracking, no data collected.
+
+Honest limits: needs firmware support for Bluetooth HID device mode (some phones, e.g. certain Realme models, block it — the in-app checker tells you). iOS cursor needs AssistiveTouch on.
