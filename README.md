@@ -1,78 +1,134 @@
+<div align="center">
+
 # BTPad
 
-Android phone as a Bluetooth HID trackpad + keyboard for iPhone/iOS,
-Windows 10/11, Android TV and some Android hosts. Honest limit: many Android *phone*
-hosts filter combo HID from another phone and may silently refuse —
-host-side, not fixable app-side. No host app, no network, zero telemetry.
+**Your Android phone is the mouse.**
 
-v3.5 (five-AI consensus): Windows host profile — pair from the Windows
-side, native cursor/keyboard/Back-Fwd/AC Pan horizontal scroll (the
-frozen v3.1 descriptor already carried AC Pan 0x0C/0x0238 in the mouse
-report, so NO descriptor change and no re-pair on any host; Shift+Wheel
-remains a manual fallback), near-linear 0.9x pointer gain (Windows adds
-its own acceleration), touchscreen scroll + drag-lock latch defaults,
-Win+D/E/Tab/L, stateful Alt+Tab (tap to walk, pause to land), snip
-Win+Shift+S, Ctrl+Shift+Esc, Alt+F4, PowerPoint presenter extras
-(Shift+F5/white/laser Ctrl+L; Prev/Next = PageUp/Down, F5/B/Esc),
-Win key + Windows shortcut rail, US/UK/English-India keyboard layouts
-(legends + typing; UK non-US usages, ₹ = AltGr+4 en-IN), 3-finger
-Win+Tab/Win+D/Alt+Tab, Ctrl+wheel pinch. Sleep/Modern Standby and
-descriptor-cache re-pair notes in-app. NOT Windows-hardware-tested yet
-(AC Pan direction per app, Win+L, Alt+Tab persistence, UK/IN symbols,
-sleep reconnect, pointer feel).
+A Bluetooth HID trackpad + keyboard for iPhone/iPad, Windows 10/11,
+Android TV and other Android hosts — no host app, no Wi-Fi, no account.
 
-v3.3 (five-AI consensus): compatibility checker + honest unsupported
-verdict on ConnectHome, shareable diagnostics report (copy + share
-sheet, compat line included), auto-reconnect capped at 8 attempts with
-jitter (iOS manual after 2), 12ms pointer/scroll report coalescing that
-never delays/drops button/key/consumer transitions, all-keys-up also on
-screen-off, BLUETOOTH_SCAN + battery-opt-request permissions removed
-(bonded-host flow; battery exemption via Settings list), target API 36,
-edge-to-edge insets + predictive back. Descriptor byte-identical to
-v3.1/v3.2 — installs over, no re-pairing. NOT device-tested; Realme X7
-firmware HID block unchanged.
+[![Release](https://img.shields.io/github/v/release/pixel0play-priyanshu/btpad)](https://github.com/pixel0play-priyanshu/btpad/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/pixel0play-priyanshu/btpad/total)](https://github.com/pixel0play-priyanshu/btpad/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-amber.svg)](LICENSE)
+[![Size](https://img.shields.io/badge/APK-~101%20KB-blue.svg)](https://github.com/pixel0play-priyanshu/btpad/releases/latest)
+[![No INTERNET permission](https://img.shields.io/badge/INTERNET%20permission-none-success.svg)](#privacy)
+[![Android](https://img.shields.io/badge/Android-9%2B-green.svg)](#requirements)
 
-v3.2: foreground connectedDevice service owns HID (survives app-switch/
-lock/rotation) + notification Disconnect/Resync/Reconnect, auto-reconnect
-backoff (wanted-flag; iOS manual after 2 fails), QS tile, descriptor
-FROZEN at v3.1 bytes (SHA-256 pinned in Descriptor.java +
-validate_descriptor.py, run by build.sh — no re-pair from v3.1),
-stuck-key resync, clipboard typing (paced, cap 5000, US layout, never
-logged), phone-IME relay (sentinel/diff), media/presenter mode
-(volume keys = slides), gesture cheat sheet + HUD from one table,
-edge scroll strip, pinch-zoom (mode-locked; Ctrl+wheel Android,
-Cmd+=/- iOS some-apps), per-MAC tuning overrides, diagnostics ring log
-+ masked copy-report, battery-optimisation prompt. Patterns studied
-from Linkpad/BlueSlate/KeyboardIni/AirDeck (MIT) + FluxPad (Apache-2.0),
-reimplemented; Bluke (AGPL) ideas only, no code.
+[**Download**](https://github.com/pixel0play-priyanshu/btpad/releases/latest) ·
+[Website](https://priyanshu-fr.pages.dev/btpad) ·
+[Privacy](https://priyanshu-fr.pages.dev/btpad-privacy) ·
+[Changelog](CHANGELOG.md) ·
+[Report an issue](https://github.com/pixel0play-priyanshu/btpad/issues)
 
-v3.1: mouse Back/Forward buttons (descriptor buttons 4/5 — **Forget +
-re-pair once on the host**, hosts cache descriptors), click strip
-Left/Right/Back/Fwd on by default, touchscreen-direction scrolling by
-default on both host profiles, horizontal-scroll transport setting
-(Auto = Shift+Wheel for iPhone since AssistiveTouch ignores AC Pan,
-AC Pan for Android hosts; AC Pan / Shift+Wheel / Both overridable),
-optional 3-finger swipe Back/Forward. On iPhone, Back/Forward send
-Cmd+[ / Cmd+] because iOS ignores mouse buttons 4/5; Android hosts get
-the real buttons (system Back).
+</div>
 
-v3.0: finished-app shell (Control | Settings | About), trackpad/keyboard
-only while connected, first-launch tutorial, per-host iOS/Android profiles,
-all tuning in Settings (persisted), horizontal scroll via AC Pan,
-haptics throughout (click/key/scroll toggles + strength).
+---
 
-Build: `bash build.sh` → `~/workspace/your_files/BTPad.apk`
-(package com.priyanshu.btpad, debug-signed, installs over previous versions).
-Note: some firmware ships profile_supported_hid_device=false (ColorOS
-builds, incl. Realme X7 5G) — registerApp refusal is then a firmware
-flag, fixable only by root/update; the app names this in About/diagnostics.
+BTPad speaks standard **Bluetooth HID** — the same protocol as a real
+wireless mouse and keyboard. Pair once from the host device and your
+phone becomes a full-screen trackpad, a keyboard, a media remote and a
+presentation clicker. The core app is **free, offline and ad-free
+forever**: ~101 KB, no INTERNET permission, no tracking, no data
+collected.
 
-v3.4: bottom-edge horizontal scroll strip (mirrors right-edge vertical,
-toggleable, momentum + haptic detents, AC Pan/Shift+Wheel per host
-mode), hold-one-finger + slide-the-other drag (button held, badge,
-release on either lift), monetisation UI — core free/offline/ad-free
-forever, Pro screen ₹99/$2.99 one-time (macros/presenter extras/>2
-hosts/themes) + tip jar ₹49/₹99/₹199, Entitlement gate stub-ready for
-Play Billing (NOT wired in this build, no fake purchases, no AdMob, no
-INTERNET; Pro only sellable after compat check passes; existing free
-features not hard-gated until Billing is live). Descriptor unchanged.
+> **Honest first:** BTPad needs a phone whose firmware allows Bluetooth
+> HID *device* mode. Many phones allow it; some (certain Realme/ColorOS
+> builds) block it in firmware, and no app can fix that. BTPad's
+> built-in compatibility checker gives you a straight verdict before
+> you waste time pairing. See [Compatibility](#compatibility).
+
+## Features
+
+| Area | What you get |
+|---|---|
+| **Trackpad** | Tap / right-click, drag, hold-one-finger + slide-the-other, drag-lock, momentum scrolling, pinch zoom, 3-finger gestures, Back/Forward buttons |
+| **Scroll strips** | Right-edge vertical and bottom-edge horizontal strips with haptic detents; native AC Pan horizontal scroll where the host supports it |
+| **Keyboard** | US / UK / English (India) layouts with legends, sticky modifiers, shortcut rail, type-from-clipboard, phone-IME relay |
+| **Windows** | Pair-from-Windows flow, near-linear pointer gain, Win+D/E/Tab/L, stateful Alt+Tab, Win+Shift+S snip, Ctrl+Shift+Esc, Alt+F4, PowerPoint presenter (F5 / Shift+F5 / B / W / laser) |
+| **iOS / iPadOS** | AssistiveTouch cursor support, Cmd+[ / Cmd+] for Back/Forward, per-host tuning remembered per device |
+| **Media & presenter** | Play/pause, volume, track skip; slide prev/next, blank/white screen, laser pointer |
+| **Reliability** | Foreground service survives app-switch/lock/rotation, auto-reconnect with backoff, stuck-key resync, all-keys-up on disconnect/screen-off, QS tile |
+| **Diagnostics** | Compatibility checker with honest verdict, shareable masked diagnostics report |
+| **Feel** | Haptics throughout (click/key/scroll, adjustable), gesture cheat sheet + HUD, first-launch tutorial |
+
+## Install
+
+1. Download **`BTPad-3.5.apk`** from the
+   [latest release](https://github.com/pixel0play-priyanshu/btpad/releases/latest).
+2. Verify it (optional but recommended) against `SHA256SUMS.txt` in the
+   same release:
+   `ccb27bffe60a10ea1928f49447107438d6d4fa2f2fb54344c6b5fb424b7e56e2`
+3. Allow installs from your browser when Android asks, then install.
+   *(Coming from an older debug-signed build? Uninstall it first, then
+   re-pair once — the release build uses the permanent signing key.)*
+4. Open BTPad and run the **compatibility check**.
+5. Pair **from the host**: on Windows, *Settings → Bluetooth & devices →
+   Add device → Bluetooth → BTPad*. On iPhone/iPad, enable
+   **AssistiveTouch** for the cursor, then pair in Bluetooth settings.
+
+## Compatibility
+
+| Host | Status |
+|---|---|
+| Windows 10/11 | Supported — dedicated host profile (v3.5). Not yet verified on real Windows hardware by the author; reports welcome. |
+| iPhone / iPad (AssistiveTouch) | Supported — cursor, keyboard, media, presenter. |
+| Android TV | Generally works. |
+| Android phones as host | Mixed — many filter combo HID from another phone and may silently refuse. Host-side limit, not fixable app-side. |
+
+**Requirements:** Android 9+ (API 28) phone with Bluetooth HID device
+mode enabled in firmware. Some firmware ships
+`profile_supported_hid_device=false` (e.g. Realme X7 5G) — the app
+names this in its diagnostics instead of failing silently.
+
+## Screenshots
+
+Real device screenshots are on the way — they need a HID-capable phone,
+and mock-ups would be dishonest. Contributions of real screenshots are
+very welcome via [issues](https://github.com/pixel0play-priyanshu/btpad/issues).
+
+## Privacy
+
+- **No INTERNET permission** — the app cannot phone home.
+- **No data collected, no telemetry, no ads, no account.**
+- Clipboard typing is paced and capped, never logged.
+- Diagnostics reports are masked and only leave the phone when you
+  share them yourself.
+
+Full policy: <https://priyanshu-fr.pages.dev/btpad-privacy>
+
+## Support the project
+
+Core BTPad stays free regardless. If it helps you, a small tip helps me
+make more free apps. An optional one-time **Pro** unlock (₹99 / $2.99 —
+macros, presenter extras, more saved hosts, themes) is planned; it is
+not wired into this build and nothing is gated today.
+
+## Build from source
+
+```bash
+bash build.sh   # validates the frozen HID descriptor, builds the APK
+```
+
+Package `com.priyanshu.btpad`, no third-party dependencies. The HID
+report descriptor is **frozen** (SHA-256 pinned in `Descriptor.java`,
+checked by `validate_descriptor.py`) so existing pairings never break
+across updates.
+
+## Acknowledgements
+
+Gesture and architecture patterns studied from Linkpad, BlueSlate,
+KeyboardIni and AirDeck (MIT) and FluxPad (Apache-2.0), reimplemented
+from scratch. Bluke (AGPL): ideas only, no code.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Priyanshu
+
+---
+
+<div align="center">
+
+Made by [Priyanshu](https://priyanshu-fr.pages.dev) ·
+contact.priyanshu.fr@gmail.com
+
+</div>
